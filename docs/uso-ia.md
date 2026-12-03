@@ -75,3 +75,13 @@ No final, mostre os comandos para eu repetir a demonstração, um trecho da saí
 - Resultado observado: compilação bem-sucedida; teste confirmou todas as operações dos sete receptores e rejeição de parâmetros fora dos limites.
 - Correções: nenhuma foi necessária após essa validação.
 - Ajustes do usuário até esta etapa: nenhum.
+
+## Etapa 2 — Command e invocador
+
+- Orientação: encapsular todas as operações que alteram estado em objetos Command, delegando aos receptores pelo controle remoto.
+- Codex criou Command, sete comandos (um por receptor), CommandChecks e RemoteControl.press(). Os comandos são records imutáveis com enums de operações; somente TV, Sound e Hottub aceitam parâmetro inteiro quando necessário.
+- Decisões: validar os comandos no construtor, antes de executar; expor metadados do comando para a persistência da próxima etapa. getSpeed() permanece uma consulta do receptor, sem comando.
+- Validação executada: recompilação com `javac --release 17 -encoding UTF-8 -d out src/*.java tests/Verification.java` e execução de `java -cp out Verification`.
+- Resultado observado: testes dos receptores continuam passando; todas as operações foram invocadas por comandos pelo RemoteControl; parâmetros ausentes, extras e fora dos limites foram rejeitados.
+- Correções: nenhuma foi necessária após essa validação.
+- Ajustes do usuário até esta etapa: nenhum.
