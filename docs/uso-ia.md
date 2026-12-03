@@ -95,3 +95,17 @@ No final, mostre os comandos para eu repetir a demonstração, um trecho da saí
 - Resultados observados: as 25 operações de alteração de estado foram gravadas e reconstruídas; estados após reexecução iguais aos originais. Teste separado confirmou TV com volumes 10 e 25 nessa ordem, vínculo com receptores novos, load() sem execução, igualdade dos bytes antes/depois, rejeição de arquivo já existente e ausente. Dezenove registros inválidos na linha 2 foram rejeitados antes de alterar qualquer receptor. Arquivo vazio foi aceito.
 - Correções reais: execução Java passou a usar `-Dfile.encoding=UTF-8` para exibir corretamente os acentos no terminal capturado; não houve falha funcional nos testes. A revisão do diff identificou finais CRLF após o ajuste de indentação do teste; foram normalizados para LF e `git diff --check` passou.
 - Ajustes do usuário até esta etapa: nenhum.
+
+## Etapa 4 — Console, documentação e validação final
+
+- Orientação: integrar gravar/restaurar no Main, executar em JVMs separadas, comparar todos os estados e o arquivo e documentar a apresentação.
+- Codex criou src/Main.java, tests/ConsoleVerification.java e README.md. O Main executa 15 comandos que envolvem os sete receptores, incluindo volumes 10 e 25 na TV. Restaurar cria Devices novos, imprime o estado inicial, chama load() e só depois replay(). Erros são tratados com mensagem e System.exit(1).
+- Documentação: comandos exatos de PowerShell a partir da raiz, arquivo novo por demonstração usando GUID, comparação SHA-256, exemplos de erros, localização de Command/execute/store/load, estados e operações, testes e fala de até um minuto. Todos os arquivos gerados ficam em out/.
+- Validação executada com JDK 17.0.12: `javac --release 17 -encoding UTF-8 -d out src/*.java tests/*.java`; `java '-Dfile.encoding=UTF-8' -cp out Verification`; `java '-Dfile.encoding=UTF-8' -cp out ConsoleVerification`. As três chamadas terminaram com código 0.
+- Resultados observados: testes dos receptores, comandos e histórico passaram. O teste de console iniciou JVMs independentes para gravar e restaurar, confirmou os estados padrão antes da restauração, comparou os sete estados finais, confirmou a ordem exata das 15 ações e os volumes 10 e 25, com TV terminando em 25. Os bytes do histórico antes/depois foram idênticos.
+- Casos de erro observados em JVMs independentes: destino existente, histórico ausente, linha 2 com `tv|SET_VOLUME|abc`, argumentos ausentes e modo desconhecido retornaram código 1 e mensagem correspondente. A linha inválida não produziu nenhuma reexecução e o destino existente não foi sobrescrito.
+- Evidências locais: out/console-9844776966913751230/ contém demo.txt, gravar.log, restaurar.log, existente.log, ausente.log, invalido.txt, invalido.log, uso.log e modo.log. Esses arquivos foram inspecionados; git check-ignore confirmou que out/ é ignorada.
+- Trecho observado nos dois estados finais: `TV: ligada=true, canal=3, volume=25`; `Hottub: circulando=true, jatos=true, temperatura=38`; `SecurityControl: armado=true`.
+- Conferência adicional: o texto do prompt anexado foi comparado ao registro e sua presença integral foi confirmada, normalizando apenas as quebras de linha.
+- Correções: nenhuma falha funcional foi encontrada na integração final.
+- Ajustes do usuário até esta etapa: nenhum. Não há teste solicitado pendente. Diff revisado e registro incluído no commit local desta etapa; nenhum push realizado.
