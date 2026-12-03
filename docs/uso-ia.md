@@ -85,3 +85,13 @@ No final, mostre os comandos para eu repetir a demonstração, um trecho da saí
 - Resultado observado: testes dos receptores continuam passando; todas as operações foram invocadas por comandos pelo RemoteControl; parâmetros ausentes, extras e fora dos limites foram rejeitados.
 - Correções: nenhuma foi necessária após essa validação.
 - Ajustes do usuário até esta etapa: nenhum.
+
+## Etapa 3 — Persistência e reexecução
+
+- Orientação: implementar store(), load(), validação integral do histórico e reexecução ordenada em receptores novos, sem regravar.
+- Codex criou CommandCodec e CommandHistory. store(Command) grava e descarrega o buffer por ação; load(Path, Devices) abre apenas para leitura, reconstrói todos os objetos e só retorna se o arquivo inteiro for válido. RemoteControl.press() executa e registra; RemoteControl.replay() executa a lista sem acessar o escritor.
+- Decisões: UTF-8 e formato `receptor|OPERACAO[|inteiro]`, identificação fixa dos sete receptores; CREATE_NEW para impedir sobrescrita. Arquivo vazio representa zero ações. Linhas em branco, operações/receptores desconhecidos e parâmetros inválidos são rejeitados com número da linha. Falta de arquivo gera mensagem específica.
+- Validação executada: `javac --release 17 -encoding UTF-8 -d out src/*.java tests/Verification.java` e `java '-Dfile.encoding=UTF-8' -cp out Verification`.
+- Resultados observados: as 25 operações de alteração de estado foram gravadas e reconstruídas; estados após reexecução iguais aos originais. Teste separado confirmou TV com volumes 10 e 25 nessa ordem, vínculo com receptores novos, load() sem execução, igualdade dos bytes antes/depois, rejeição de arquivo já existente e ausente. Dezenove registros inválidos na linha 2 foram rejeitados antes de alterar qualquer receptor. Arquivo vazio foi aceito.
+- Correções reais: execução Java passou a usar `-Dfile.encoding=UTF-8` para exibir corretamente os acentos no terminal capturado; não houve falha funcional nos testes. A revisão do diff identificou finais CRLF após o ajuste de indentação do teste; foram normalizados para LF e `git diff --check` passou.
+- Ajustes do usuário até esta etapa: nenhum.
