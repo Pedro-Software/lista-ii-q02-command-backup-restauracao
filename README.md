@@ -118,10 +118,6 @@ java '-Dfile.encoding=UTF-8' -cp out Main restaurar $invalido
 $LASTEXITCODE  # 1; linha 2 inválida, sem reexecutar sequer a linha 1.
 ```
 
-## Roteiro de vídeo de até um minuto
 
-Abra `src/Command.java`, `src/TVCommand.java`, `src/RemoteControl.java`, `src/CommandHistory.java` e `src/Main.java`. Mostre o histórico gerado em `out/` e rode os dois modos.
-
-> Este projeto simula um controle remoto universal usando Command. A interface define execute, e cada comando guarda o receptor, a operação e os parâmetros. No TVCommand, execute delega ao método correspondente da TV. O RemoteControl é o invocador: executa e chama store para registrar cada ação. No modo gravar, os sete dispositivos participam, e o volume da TV muda de 10 para 25. Em outro processo, restaurar cria receptores novos e mostra seus estados iniciais. load valida todo o arquivo e reconstrói os comandos. Depois, replay executa na ordem original, sem gravar novamente. Os sete estados finais coincidem, a TV termina em 25 e o hash confirma que o histórico permaneceu igual.
 
 O prompt integral, a autoria, as decisões, os testes realmente executados e as correções estão em `docs/uso-ia.md`.
